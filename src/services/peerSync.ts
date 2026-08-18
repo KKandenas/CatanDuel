@@ -32,7 +32,7 @@ export class PeerNetwork {
 
       this.peer = new Peer(peerId);
 
-      this.peer.on('open', id => {
+      this.peer.on('open', () => {
         this.onStatusChange?.(`Room created! Code: ${this.roomCode}`);
         resolve(this.roomCode);
       });

@@ -29,7 +29,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="bg-amber-950/90 border-b border-amber-800/60 px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-amber-100 shadow-lg select-none">
-      {/* Brand & Turn Indicator */}
       <div className="flex items-center space-x-3">
         <div className="flex items-center space-x-2 bg-amber-900/80 px-3 py-1.5 rounded-lg border border-amber-700">
           <Shield className="w-6 h-6 text-amber-400" />
@@ -46,9 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Players Scoreboard & Tokens */}
       <div className="flex items-center space-x-4 bg-amber-900/40 px-4 py-1.5 rounded-xl border border-amber-800/80">
-        {/* Player 1 Score */}
         <div className={`flex items-center space-x-2 ${state.activePlayerId === 'p1' ? 'ring-2 ring-red-500 rounded-lg px-2 py-0.5' : ''}`}>
           <span className="font-medium text-red-400">{p1.name}:</span>
           <span className="text-xl font-black text-amber-300">{p1.victoryPoints} VP</span>
@@ -68,7 +65,6 @@ export const Header: React.FC<HeaderProps> = ({
 
         <span className="text-amber-600 font-bold">VS</span>
 
-        {/* Player 2 Score */}
         <div className={`flex items-center space-x-2 ${state.activePlayerId === 'p2' ? 'ring-2 ring-blue-500 rounded-lg px-2 py-0.5' : ''}`}>
           <span className="font-medium text-blue-400">{p2.name}:</span>
           <span className="text-xl font-black text-amber-300">{p2.victoryPoints} VP</span>
@@ -87,7 +83,6 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Action Controls & Multi-Device Config */}
       <div className="flex items-center space-x-2">
         <button
           onClick={onSyncGitHub}

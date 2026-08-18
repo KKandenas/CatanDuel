@@ -1,7 +1,6 @@
 import React from 'react';
 import { GameState } from '../game/types';
-import { CENTER_CARDS } from '../game/cardsData';
-import { Layers, Plus, Sparkles } from 'lucide-react';
+import { Layers, Sparkles } from 'lucide-react';
 
 interface CenterPilesProps {
   state: GameState;
@@ -16,7 +15,7 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
   onSelectDrawStack,
   selectedBuildCardType,
 }) => {
-  const { centerPiles, drawStacks, eventDeck, phase, activePlayerId } = state;
+  const { centerPiles, drawStacks, eventDeck, phase } = state;
   const isActionPhase = phase === 'action';
 
   return (
@@ -29,7 +28,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        {/* Road Stack */}
         <div
           onClick={() => isActionPhase && onBuildCenterCard('road')}
           className={`w-24 h-32 rounded-xl p-2 border-2 flex flex-col justify-between cursor-pointer transition-all ${
@@ -47,7 +45,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
           </div>
         </div>
 
-        {/* Settlement Stack */}
         <div
           onClick={() => isActionPhase && onBuildCenterCard('settlement')}
           className={`w-24 h-32 rounded-xl p-2 border-2 flex flex-col justify-between cursor-pointer transition-all ${
@@ -65,7 +62,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
           </div>
         </div>
 
-        {/* City Stack */}
         <div
           onClick={() => isActionPhase && onBuildCenterCard('city')}
           className={`w-24 h-32 rounded-xl p-2 border-2 flex flex-col justify-between cursor-pointer transition-all ${
@@ -83,7 +79,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
           </div>
         </div>
 
-        {/* Region Stack */}
         <div className="w-24 h-32 bg-emerald-950/90 border-2 border-emerald-800 rounded-xl p-2 flex flex-col justify-between">
           <div className="text-xs font-bold text-emerald-300">Regions</div>
           <div className="text-[10px] text-emerald-400/80">Drawn on new Settlements</div>
@@ -92,7 +87,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
           </div>
         </div>
 
-        {/* 4 Draw Stacks */}
         {drawStacks.map((stack, idx) => (
           <div
             key={`draw_stack_${idx}`}
@@ -107,7 +101,6 @@ export const CenterPiles: React.FC<CenterPilesProps> = ({
           </div>
         ))}
 
-        {/* Event Deck */}
         <div className="w-24 h-32 bg-purple-950/90 border-2 border-purple-800 rounded-xl p-2 flex flex-col justify-between">
           <div className="text-xs font-bold text-purple-300 flex items-center space-x-1">
             <Sparkles className="w-3 h-3 text-purple-400" />

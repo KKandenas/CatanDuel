@@ -1,6 +1,6 @@
 import React from 'react';
-import { GridPos, PlacedCard, PlayerState, ResourceType } from '../game/types';
-import { RotateCw, Plus, Minus, Shield, Zap } from 'lucide-react';
+import { GridPos, PlacedCard, PlayerState } from '../game/types';
+import { Plus, Shield } from 'lucide-react';
 
 interface PrincipalityGridProps {
   player: PlayerState;
@@ -19,15 +19,6 @@ const RESOURCE_COLOR_MAP: Record<string, string> = {
   gold_field: 'bg-amber-800/90 text-amber-200 border-amber-500',
 };
 
-const RESOURCE_NAME_MAP: Record<string, string> = {
-  forest: 'Forest (Lumber)',
-  fields: 'Fields (Grain)',
-  hills: 'Hills (Brick)',
-  mountains: 'Mountains (Ore)',
-  pasture: 'Pasture (Wool)',
-  gold_field: 'Gold Field (Gold)',
-};
-
 export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
   player,
   isCurrentPlayerActive,
@@ -35,18 +26,14 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
   onUpdateResourceCount,
   selectedPos,
 }) => {
-  // Determine bounds of grid cols (-2 to 8) and rows (-2 to 2)
   const cols = [-1, 0, 1, 2, 3, 4, 5];
   const rows = [-2, -1, 0, 1, 2];
 
-  // Map of occupied cards by "row,col"
   const occupiedMap = new Map<string, PlacedCard>();
   player.principality.forEach(item => {
     occupiedMap.set(`${item.pos.row},${item.pos.col}`, item);
   });
 
-  // Calculate rotation angle based on resourceCount (0, 1, 2, 3)
-  // 0 -> 0°, 1 -> 90° CCW (270°), 2 -> 180°, 3 -> 270° CCW (90°)
   const getRotationStyle = (resCount: number = 0) => {
     const angleMap: Record<number, number> = {
       0: 0,
@@ -74,7 +61,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
         </div>
       </div>
 
-      {/* Grid Container */}
       <div className="grid grid-flow-row gap-2 min-w-[700px]">
         {rows.map(r => (
           <div key={`row_${r}`} className="flex justify-center space-x-2">
@@ -83,7 +69,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
               const placed = occupiedMap.get(key);
               const isSelected = selectedPos && selectedPos.row === r && selectedPos.col === c;
 
-              // Render Placed Card
               if (placed) {
                 const { card, resourceCount = 0 } = placed;
                 const isRegion = card.type === 'region';
@@ -101,7 +86,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
                         : 'bg-slate-900 text-slate-100 border-slate-600'
                     } ${isSelected ? 'ring-4 ring-amber-400 scale-105' : ''}`}
                   >
-                    {/* Card Header & Badges */}
                     <div className="flex justify-between items-start text-xs font-bold leading-tight">
                       <span className="truncate max-w-[70px]" title={card.name}>{card.name}</span>
                       {card.vp && (
@@ -111,7 +95,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
                       )}
                     </div>
 
-                    {/* Region Card Rotatable Center Display */}
                     {isRegion ? (
                       <div className="my-auto flex flex-col items-center justify-center">
                         <div
@@ -129,7 +112,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
                           <span className="text-[9px] text-amber-300/70 uppercase">res</span>
                         </div>
 
-                        {/* Interactive +/- Counter Buttons */}
                         {isCurrentPlayerActive && (
                           <div className="flex items-center space-x-1 mt-0.5">
                             <button
@@ -158,7 +140,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
                       </div>
                     )}
 
-                    {/* Footer Stats (Strength / Commerce / Progress) */}
                     <div className="flex items-center justify-between text-[10px] font-bold">
                       {card.strengthPoints ? (
                         <span className="text-red-400">⚔ {card.strengthPoints}</span>
@@ -177,7 +158,6 @@ export const PrincipalityGrid: React.FC<PrincipalityGridProps> = ({
                 );
               }
 
-              // Empty Grid Site
               return (
                 <div
                   key={key}

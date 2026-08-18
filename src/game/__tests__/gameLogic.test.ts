@@ -7,9 +7,6 @@ import {
   addResource,
   buildCenterCard,
   updatePointsAndTokens,
-  tradeResources,
-  endTurn,
-  getTotalResources,
   getAvailableResources,
 } from '../gameLogic';
 import { CENTER_CARDS } from '../cardsData';
@@ -23,17 +20,14 @@ describe('Catan Duel - Core Game Logic', () => {
     expect(state.players.p1.victoryPoints).toBe(2);
     expect(state.players.p2.victoryPoints).toBe(2);
 
-    // Each player has 2 settlements and 1 road connected
-    expect(state.players.p1.principality.length).toBe(9); // 2 settlements + 1 road + 6 regions
+    expect(state.players.p1.principality.length).toBe(9);
     expect(state.players.p1.hand.length).toBe(3);
     expect(state.players.p2.hand.length).toBe(3);
 
-    // Check center piles
     expect(state.centerPiles.roads).toBe(7);
     expect(state.centerPiles.settlements).toBe(7);
     expect(state.centerPiles.cities).toBe(7);
 
-    // Check draw stacks
     expect(state.drawStacks.length).toBe(4);
   });
 
@@ -49,11 +43,9 @@ describe('Catan Duel - Core Game Logic', () => {
     expect(available.wool).toBe(1);
     expect(available.gold).toBe(0);
 
-    // Add 3 gold
     p1 = addResource(p1, 'gold', 3);
     expect(getAvailableResources(p1).gold).toBe(3);
 
-    // Add 2 more gold -> Should cap at 3
     p1 = addResource(p1, 'gold', 2);
     expect(getAvailableResources(p1).gold).toBe(3);
   });
@@ -87,7 +79,6 @@ describe('Catan Duel - Core Game Logic', () => {
     let state = createInitialGameState();
     state.phase = 'action';
 
-    // Add extra resources to p1
     state.players.p1 = addResource(state.players.p1, 'lumber', 2);
     state.players.p1 = addResource(state.players.p1, 'brick', 2);
     state.players.p1 = addResource(state.players.p1, 'grain', 1);
@@ -96,10 +87,8 @@ describe('Catan Duel - Core Game Logic', () => {
     const initialP1Cards = state.players.p1.principality.length;
     const initialRegionsDeck = state.centerPiles.regions.length;
 
-    // Build Settlement at (0, 3)
     state = buildCenterCard(state, 'settlement', { row: 0, col: 3 });
 
-    // Settlement (+1) plus 2 newly drawn region cards (+2) = +3 cards total
     expect(state.players.p1.principality.length).toBe(initialP1Cards + 3);
     expect(state.centerPiles.regions.length).toBe(initialRegionsDeck - 2);
     expect(state.centerPiles.settlements).toBe(6);
@@ -117,7 +106,6 @@ describe('Catan Duel - Core Game Logic', () => {
       description: 'Test Hero',
     };
 
-    // Give P1 3 strength points (Candamir + Sigisbert)
     state.players.p1.principality.push({
       card: heroCard,
       pos: { row: -1, col: 0 },
@@ -125,9 +113,8 @@ describe('Catan Duel - Core Game Logic', () => {
 
     state = updatePointsAndTokens(state);
     expect(state.heroTokenOwner).toBe('p1');
-    expect(state.players.p1.victoryPoints).toBe(3); // 2 settlements + 1 hero token
+    expect(state.players.p1.victoryPoints).toBe(3);
 
-    // Add 3 cities to P1 (3 * 2 VP = 6 VP + 1 Hero Token = 7 VP)
     state.players.p1.principality = [
       { card: heroCard, pos: { row: -1, col: 0 } },
       { card: CENTER_CARDS.city, pos: { row: 0, col: 0 } },

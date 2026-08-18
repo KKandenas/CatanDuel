@@ -1,11 +1,11 @@
 import { GameState } from '../game/types';
 
 export interface GitHubConfig {
-  owner: string; // e.g. "username"
-  repo: string; // e.g. "CatanDuel"
-  filePath?: string; // default "catan_duel_state.json"
-  token: string; // GitHub Personal Access Token (PAT)
-  gistId?: string; // optional Gist ID
+  owner: string;
+  repo: string;
+  filePath?: string;
+  token: string;
+  gistId?: string;
 }
 
 export const DEFAULT_GITHUB_CONFIG: GitHubConfig = {
@@ -15,7 +15,6 @@ export const DEFAULT_GITHUB_CONFIG: GitHubConfig = {
   token: '',
 };
 
-// LocalStorage helpers for GitHub Config
 const STORAGE_KEY = 'catan_duel_github_config';
 
 export function getStoredGitHubConfig(): GitHubConfig | null {
@@ -31,7 +30,6 @@ export function saveGitHubConfig(config: GitHubConfig): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
 }
 
-// Save Game State to GitHub Repo or Gist
 export async function saveStateToGitHub(config: GitHubConfig, state: GameState): Promise<{ success: boolean; error?: string }> {
   if (!config.token) {
     return { success: false, error: 'GitHub Access Token is required.' };
@@ -41,7 +39,6 @@ export async function saveStateToGitHub(config: GitHubConfig, state: GameState):
 
   try {
     if (config.gistId) {
-      // Sync via Gist
       const res = await fetch(`https://api.github.com/gists/${config.gistId}`, {
         method: 'PATCH',
         headers: {
@@ -64,7 +61,6 @@ export async function saveStateToGitHub(config: GitHubConfig, state: GameState):
       }
       return { success: true };
     } else {
-      // Sync via Repository File
       if (!config.owner || !config.repo) {
         return { success: false, error: 'Repository Owner and Repo Name are required.' };
       }
@@ -72,7 +68,6 @@ export async function saveStateToGitHub(config: GitHubConfig, state: GameState):
       const path = config.filePath || 'catan_duel_state.json';
       const apiUrl = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/${path}`;
 
-      // Get current file SHA if it exists
       let sha: string | undefined = undefined;
       const getRes = await fetch(apiUrl, {
         headers: {
@@ -86,7 +81,6 @@ export async function saveStateToGitHub(config: GitHubConfig, state: GameState):
         sha = getData.sha;
       }
 
-      // Convert content to Base64 (Unicode safe)
       const encodedContent = btoa(unescape(encodeURIComponent(jsonContent)));
 
       const putRes = await fetch(apiUrl, {
@@ -115,7 +109,6 @@ export async function saveStateToGitHub(config: GitHubConfig, state: GameState):
   }
 }
 
-// Fetch Game State from GitHub
 export async function loadStateFromGitHub(config: GitHubConfig): Promise<{ state?: GameState; error?: string }> {
   if (!config.token) {
     return { error: 'GitHub Access Token is missing.' };

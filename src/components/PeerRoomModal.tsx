@@ -28,7 +28,7 @@ export const PeerRoomModal: React.FC<PeerRoomModalProps> = ({
       const code = await onHostRoom();
       setCreatedRoomCode(code);
     } catch {
-      // Error handled by statusText
+      // Handled in statusText
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,7 @@ export const PeerRoomModal: React.FC<PeerRoomModalProps> = ({
       await onJoinRoom(roomCodeInput.trim());
       onClose();
     } catch {
-      // Error handled by statusText
+      // Handled in statusText
     } finally {
       setLoading(false);
     }
@@ -70,7 +70,6 @@ export const PeerRoomModal: React.FC<PeerRoomModalProps> = ({
           </div>
         )}
 
-        {/* Host Room Option */}
         <div className="bg-amber-900/40 p-4 rounded-xl border border-amber-800/80 mb-4">
           <h4 className="font-bold text-sm text-amber-200 mb-2 flex items-center space-x-1.5">
             <Plus className="w-4 h-4 text-emerald-400" />
@@ -94,7 +93,6 @@ export const PeerRoomModal: React.FC<PeerRoomModalProps> = ({
           )}
         </div>
 
-        {/* Join Room Option */}
         <div className="bg-amber-900/40 p-4 rounded-xl border border-amber-800/80 mb-4">
           <h4 className="font-bold text-sm text-amber-200 mb-2 flex items-center space-x-1.5">
             <Users className="w-4 h-4 text-indigo-400" />

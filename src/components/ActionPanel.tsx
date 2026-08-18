@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { GameState, ResourceType } from '../game/types';
 import { getAvailableResources } from '../game/gameLogic';
-import { Dices, ArrowLeftRight, CheckCircle2, RotateCw } from 'lucide-react';
+import { Dices, ArrowLeftRight, CheckCircle2 } from 'lucide-react';
 
 interface ActionPanelProps {
   state: GameState;
@@ -25,7 +25,6 @@ export const ActionPanel: React.FC<ActionPanelProps> = ({
   const activePlayer = state.players[state.activePlayerId];
   const availableRes = getAvailableResources(activePlayer);
 
-  // Check if player has matching Trade Ship
   const hasTradeShip = activePlayer.principality.some(
     p => p.card.type === 'unit_ship' && p.card.shipResourceType === offerRes
   );
@@ -33,7 +32,6 @@ export const ActionPanel: React.FC<ActionPanelProps> = ({
 
   return (
     <div className="bg-amber-950/90 p-3 rounded-2xl border border-amber-800/80 shadow-xl flex flex-wrap items-center justify-between gap-3 select-none">
-      {/* Dice Roller Section */}
       <div className="flex items-center space-x-3">
         {state.phase === 'roll' ? (
           <button
@@ -62,7 +60,6 @@ export const ActionPanel: React.FC<ActionPanelProps> = ({
         )}
       </div>
 
-      {/* Available Resources Toolbar */}
       <div className="flex items-center space-x-2 bg-amber-900/40 px-3 py-1.5 rounded-xl border border-amber-800 text-xs font-bold">
         {RESOURCES.map(res => (
           <div key={res} className="flex items-center space-x-1 px-1.5 py-0.5 bg-amber-950/80 rounded border border-amber-700/60">
@@ -72,7 +69,6 @@ export const ActionPanel: React.FC<ActionPanelProps> = ({
         ))}
       </div>
 
-      {/* Action Buttons */}
       <div className="flex items-center space-x-2">
         <button
           onClick={() => setIsTradeModalOpen(true)}
@@ -93,7 +89,6 @@ export const ActionPanel: React.FC<ActionPanelProps> = ({
         </button>
       </div>
 
-      {/* Resource Trade Modal */}
       {isTradeModalOpen && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 z-50">
           <div className="bg-amber-950 border-2 border-amber-700 p-5 rounded-2xl max-w-md w-full shadow-2xl text-amber-100">

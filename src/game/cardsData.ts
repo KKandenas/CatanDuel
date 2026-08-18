@@ -1,6 +1,5 @@
-import { Card, RegionType, ResourceType } from './types';
+import { Card, RegionType } from './types';
 
-// Helper to create region card
 const makeRegion = (id: string, name: string, regionType: RegionType, diceNumber: number): Card => ({
   id,
   name,
@@ -85,9 +84,7 @@ export const REGION_DECK_POOL: Card[] = [
   makeRegion('reg_g_6', 'Gold Field', 'gold_field', 6),
 ];
 
-// Basic Set Draw Stacks Cards (36 cards total)
 export const BASIC_SET_DRAW_CARDS: Card[] = [
-  // Buildings
   {
     id: 'b_abbey_1',
     name: 'Abbey',
@@ -168,8 +165,6 @@ export const BASIC_SET_DRAW_CARDS: Card[] = [
     cost: { lumber: 1, brick: 1, grain: 1 },
     description: 'Doubles the grain production of adjacent Fields.',
   },
-
-  // Units - Heroes
   {
     id: 'u_candamir',
     name: 'Candamir',
@@ -209,8 +204,6 @@ export const BASIC_SET_DRAW_CARDS: Card[] = [
     commercePoints: 1,
     description: '1 Strength Point, 1 Commerce Point.',
   },
-
-  // Units - Trade Ships
   {
     id: 'u_ship_lumber',
     name: 'Lumber Ship',
@@ -271,8 +264,6 @@ export const BASIC_SET_DRAW_CARDS: Card[] = [
     shipResourceType: 'gold',
     description: '1 Commerce Point. Allows 2:1 trade rate for Gold.',
   },
-
-  // Action Cards
   {
     id: 'a_merchant_caravan_1',
     name: 'Merchant Caravan',
@@ -331,7 +322,6 @@ export const BASIC_SET_DRAW_CARDS: Card[] = [
   },
 ];
 
-// Event Cards Deck (Basic Set)
 export const EVENT_CARDS: Card[] = [
   {
     id: 'ev_yule',

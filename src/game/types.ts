@@ -28,21 +28,21 @@ export interface Card {
   progressPoints?: number;
   description: string;
   isUnique1x?: boolean;
-  shipResourceType?: ResourceType; // For trade ships
-  regionType?: RegionType; // For region cards
-  diceNumber?: number; // For starting/drawn regions
+  shipResourceType?: ResourceType;
+  regionType?: RegionType;
+  diceNumber?: number;
   image?: string;
 }
 
 export interface GridPos {
-  row: number; // 0 is settlement/road row, -1 / -2 / 1 / 2 are expansion / region rows
-  col: number; // horizontal grid index (e.g., -2, -1, 0, 1, 2, 3...)
+  row: number;
+  col: number;
 }
 
 export interface PlacedCard {
   card: Card;
   pos: GridPos;
-  resourceCount?: number; // 0, 1, 2, or 3 for region cards
+  resourceCount?: number;
 }
 
 export interface PlayerState {
@@ -56,7 +56,7 @@ export interface PlayerState {
   commercePoints: number;
   skillPoints: number;
   progressPoints: number;
-  handLimit: number; // Base 3 + progressPoints
+  handLimit: number;
 }
 
 export type EventDieResult = 'brigand' | 'trade' | 'celebration' | 'harvest' | 'event_card';
@@ -87,8 +87,8 @@ export interface GameState {
     cities: number;
     regions: Card[];
   };
-  drawStacks: Card[][]; // 4 draw stacks in Basic Set
-  eventDeck: Card[]; // Includes Yule card logic
+  drawStacks: Card[][];
+  eventDeck: Card[];
   discardPile: Card[];
   heroTokenOwner: 'p1' | 'p2' | null;
   tradeTokenOwner: 'p1' | 'p2' | null;

@@ -1,7 +1,7 @@
 import React from 'react';
-import { Card, GameState, ResourceCost, ResourceType } from '../game/types';
+import { Card, GameState, ResourceCost } from '../game/types';
 import { canAfford } from '../game/gameLogic';
-import { Sparkles, Play, Award, Eye } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 interface PlayerHandProps {
   state: GameState;
@@ -67,7 +67,6 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                     : 'bg-slate-900 text-slate-100 border-slate-700 hover:border-amber-500'
                 }`}
               >
-                {/* Header */}
                 <div className="flex justify-between items-start">
                   <span className="font-bold text-xs leading-tight truncate max-w-[90px]" title={card.name}>
                     {card.name}
@@ -79,12 +78,10 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   ) : null}
                 </div>
 
-                {/* Body / Description */}
                 <div className="my-1 text-[10px] leading-tight text-slate-300/90 line-clamp-4">
                   {card.description}
                 </div>
 
-                {/* Footer Cost & Action Indicator */}
                 <div className="space-y-1">
                   {renderCostBadges(card.cost)}
                   <div className="flex justify-between items-center text-[9px] font-bold">

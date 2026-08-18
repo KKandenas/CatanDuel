@@ -8,7 +8,6 @@ import {
   tradeResources,
   endTurn,
   exchangeCardFromHand,
-  addResource,
 } from './game/gameLogic';
 
 import {
@@ -37,7 +36,6 @@ export const App: React.FC = () => {
   const [selectedHandCard, setSelectedHandCard] = useState<Card | null>(null);
   const [selectedGridPos, setSelectedGridPos] = useState<GridPos | null>(null);
 
-  // GitHub Sync & P2P state
   const [githubConfig, setGithubConfig] = useState<GitHubConfig>(() => getStoredGitHubConfig() || DEFAULT_GITHUB_CONFIG);
   const [isGitHubModalOpen, setIsGitHubModalOpen] = useState(false);
   const [isPeerModalOpen, setIsPeerModalOpen] = useState(false);
@@ -49,16 +47,13 @@ export const App: React.FC = () => {
 
   const peerNetworkRef = useRef<PeerNetwork | null>(null);
 
-  // Sync helper: Saves state to GitHub or P2P network whenever local state changes
   const updateAndBroadcastState = (newState: GameState) => {
     setGameState(newState);
 
-    // Broadcast over PeerJS if connected
     if (peerNetworkRef.current) {
       peerNetworkRef.current.sendState(newState);
     }
 
-    // Auto-save to GitHub if token configured
     if (githubConfig.token && (githubConfig.gistId || (githubConfig.owner && githubConfig.repo))) {
       setIsSyncing(true);
       saveStateToGitHub(githubConfig, newState)
@@ -70,12 +65,10 @@ export const App: React.FC = () => {
     }
   };
 
-  // GitHub Auto-polling when waiting for opponent's turn
   useEffect(() => {
     if (!githubConfig.token) return;
 
     const interval = setInterval(async () => {
-      // Fetch latest state from GitHub
       const res = await loadStateFromGitHub(githubConfig);
       if (res.state && res.state.turnCount > gameState.turnCount) {
         setGameState(res.state);
@@ -86,7 +79,6 @@ export const App: React.FC = () => {
     return () => clearInterval(interval);
   }, [githubConfig, gameState.turnCount]);
 
-  // Handlers for game actions
   const handleRollDice = () => {
     const newState = rollDice(gameState);
     updateAndBroadcastState(newState);
@@ -100,7 +92,6 @@ export const App: React.FC = () => {
   const handleSelectBuildSite = (pos: GridPos) => {
     setSelectedGridPos(pos);
 
-    // If center card type was selected, try building it
     if (selectedBuildCardType) {
       const newState = buildCenterCard(gameState, selectedBuildCardType, pos);
       updateAndBroadcastState(newState);
@@ -109,7 +100,6 @@ export const App: React.FC = () => {
       return;
     }
 
-    // If hand card was selected, try playing it
     if (selectedHandCard) {
       const newState = playCardFromHand(gameState, selectedHandCard.id, pos);
       updateAndBroadcastState(newState);
@@ -120,7 +110,6 @@ export const App: React.FC = () => {
 
   const handleSelectHandCard = (card: Card) => {
     if (card.type === 'action') {
-      // Action cards play immediately
       const newState = playCardFromHand(gameState, card.id);
       updateAndBroadcastState(newState);
       setSelectedHandCard(null);
@@ -171,7 +160,6 @@ export const App: React.FC = () => {
 
   const handleSelectDrawStack = (stackIdx: number) => {
     if (selectedHandCard) {
-      // Exchange hand card with draw stack
       const newState = exchangeCardFromHand(gameState, selectedHandCard.id, stackIdx, false);
       updateAndBroadcastState(newState);
       setSelectedHandCard(null);
@@ -222,7 +210,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-amber-950 text-slate-100 flex flex-col font-sans select-none pb-6">
-      {/* Top Navigation & Scoreboard Header */}
       <Header
         state={gameState}
         onOpenGitHubModal={() => setIsGitHubModalOpen(true)}
@@ -234,9 +221,7 @@ export const App: React.FC = () => {
         syncStatusText={syncStatusText}
       />
 
-      {/* Main Game Field - iPad Optimized Dual Principality Display */}
       <main className="grow p-3 space-y-4 max-w-7xl mx-auto w-full">
-        {/* Banner for Winner or Event Message */}
         {gameState.winner && (
           <div className="bg-amber-500 text-amber-950 p-4 rounded-2xl text-center font-black text-xl shadow-2xl border-4 border-amber-300 animate-bounce">
             🎉 GAME OVER! {gameState.players[gameState.winner].name} WINS WITH {gameState.players[gameState.winner].victoryPoints} VICTORY POINTS!
@@ -249,7 +234,6 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Opponent's Principality (Top View) */}
         <section className="opacity-90">
           <PrincipalityGrid
             player={opponent}
@@ -257,7 +241,6 @@ export const App: React.FC = () => {
           />
         </section>
 
-        {/* Center Card Stacks & Draw Piles */}
         <section>
           <CenterPiles
             state={gameState}
@@ -267,7 +250,6 @@ export const App: React.FC = () => {
           />
         </section>
 
-        {/* Active Player's Turn Controls & Hand */}
         <section className="space-y-3">
           <ActionPanel
             state={gameState}
@@ -291,11 +273,9 @@ export const App: React.FC = () => {
           />
         </section>
 
-        {/* Activity Log */}
         <GameLog logs={gameState.log} />
       </main>
 
-      {/* Modals */}
       <GitHubConfigModal
         initialConfig={githubConfig}
         isOpen={isGitHubModalOpen}

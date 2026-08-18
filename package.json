@@ -10,12 +10,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "lucide-react": "*",
-    "peerjs": "*",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
     "@tailwindcss/vite": "*",
     "@testing-library/jest-dom": "*",
     "@testing-library/react": "*",
@@ -24,6 +18,10 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "*",
     "jsdom": "*",
+    "lucide-react": "*",
+    "peerjs": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "*",
     "typescript": "*",
     "vite": "*",
