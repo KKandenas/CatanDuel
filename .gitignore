@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+*.txt
+extracted_card_images/
+public/assets/cards/card_p*
